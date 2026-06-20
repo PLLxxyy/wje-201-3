@@ -6,9 +6,10 @@ interface Props {
   favorites: string[];
   toggleFavorite: (id: string) => void;
   openDetail: (id: string) => void;
+  goToPantry: () => void;
 }
 
-export function HomePage({ favorites, toggleFavorite, openDetail }: Props) {
+export function HomePage({ favorites, toggleFavorite, openDetail, goToPantry }: Props) {
   const [search, setSearch] = useState('');
   const [spiritFilter, setSpiritFilter] = useState<BaseSpirit | null>(null);
   const [diffFilter, setDiffFilter] = useState<number | null>(null);
@@ -41,6 +42,9 @@ export function HomePage({ favorites, toggleFavorite, openDetail }: Props) {
             value={search}
             onChange={e => setSearch(e.target.value)}
           />
+          <button className="pantry-entry-btn" onClick={goToPantry}>
+            🧂 按材料找酒
+          </button>
         </div>
         <div className="filter-row">
           <span className="filter-label">基酒:</span>

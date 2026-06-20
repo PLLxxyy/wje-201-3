@@ -563,6 +563,199 @@
         color: var(--primary);
       }
 
+      /* ===== Pantry Entry Button ===== */
+      .pantry-entry-btn {
+        padding: 10px 20px;
+        background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+        color: white;
+        border: none;
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: var(--transition);
+        box-shadow: 0 2px 8px rgba(243, 156, 18, 0.3);
+      }
+
+      .pantry-entry-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(243, 156, 18, 0.4);
+      }
+
+      /* ===== Pantry Page ===== */
+      .pantry-page {
+        padding-top: 24px;
+      }
+
+      .pantry-intro {
+        margin-bottom: 20px;
+      }
+
+      .pantry-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+
+      .pantry-subtitle {
+        font-size: 14px;
+        color: var(--text-light);
+      }
+
+      .pantry-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+
+      .pantry-count {
+        font-size: 14px;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .pantry-clear-btn {
+        background: none;
+        border: 1px solid var(--border);
+        color: var(--text-light);
+        padding: 6px 14px;
+        border-radius: 16px;
+        font-size: 13px;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .pantry-clear-btn:hover {
+        border-color: var(--primary-light);
+        color: var(--primary);
+      }
+
+      .ingredient-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .ingredient-chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 7px 16px;
+        border: 1.5px solid var(--border);
+        border-radius: 20px;
+        font-size: 13px;
+        cursor: pointer;
+        background: var(--bg-card);
+        color: var(--text-light);
+        user-select: none;
+        transition: var(--transition);
+      }
+
+      .ingredient-chip:hover {
+        border-color: var(--primary-light);
+        color: var(--primary);
+      }
+
+      .ingredient-chip.selected {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: white;
+      }
+
+      .pantry-show-more {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+
+      .show-more-btn {
+        background: none;
+        border: none;
+        color: var(--primary);
+        font-size: 13px;
+        cursor: pointer;
+        padding: 6px 12px;
+        transition: var(--transition);
+      }
+
+      .show-more-btn:hover {
+        color: var(--primary-dark);
+      }
+
+      /* ===== Match Card ===== */
+      .pantry-card {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .pantry-card .card-body {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .match-rate-tag {
+        background: #fef3e2;
+        color: #b7791f;
+        border: 1px solid #fcd88d;
+        font-weight: 600;
+      }
+
+      .match-rate-tag.rate-high {
+        background: #e8f5e9;
+        color: #2e7d32;
+        border-color: #a5d6a7;
+      }
+
+      .match-rate-tag.rate-mid {
+        background: #fff3e0;
+        color: #e65100;
+        border-color: #ffcc80;
+      }
+
+      .match-rate-tag.rate-low {
+        background: #ffebee;
+        color: #c62828;
+        border-color: #ef9a9a;
+      }
+
+      .match-detail {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px dashed var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .match-line {
+        font-size: 12.5px;
+        line-height: 1.6;
+        display: flex;
+        gap: 6px;
+      }
+
+      .match-label {
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+
+      .matched-label {
+        color: #2e7d32;
+      }
+
+      .missing-label {
+        color: #c62828;
+      }
+
+      .match-text {
+        color: var(--text-light);
+      }
+
       /* ===== Responsive ===== */
       @media (max-width: 600px) {
         .logo {

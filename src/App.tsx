@@ -2,8 +2,9 @@ import { useState, useEffect, useCallback } from 'react';
 import { HomePage } from './pages/HomePage';
 import { DetailPage } from './pages/DetailPage';
 import { FavoritesPage } from './pages/FavoritesPage';
+import { PantryPage } from './pages/PantryPage';
 
-type Page = { type: 'home' } | { type: 'detail'; id: string } | { type: 'favorites' };
+type Page = { type: 'home' } | { type: 'detail'; id: string } | { type: 'favorites' } | { type: 'pantry' };
 
 const FAVORITES_KEY = 'cocktail-favorites';
 
@@ -60,6 +61,12 @@ export default function App() {
               🏠 首页
             </button>
             <button
+              className={`nav-btn ${page.type === 'pantry' ? 'active' : ''}`}
+              onClick={() => navigate({ type: 'pantry' })}
+            >
+              🧂 我的酒柜
+            </button>
+            <button
               className={`nav-btn ${page.type === 'favorites' ? 'active' : ''}`}
               onClick={() => navigate({ type: 'favorites' })}
             >
@@ -75,6 +82,7 @@ export default function App() {
           favorites={favorites}
           toggleFavorite={toggleFavorite}
           openDetail={(id) => navigate({ type: 'detail', id })}
+          goToPantry={() => navigate({ type: 'pantry' })}
         />
       )}
 
@@ -93,6 +101,14 @@ export default function App() {
           toggleFavorite={toggleFavorite}
           openDetail={(id) => navigate({ type: 'detail', id })}
           goHome={() => navigate({ type: 'home' })}
+        />
+      )}
+
+      {page.type === 'pantry' && (
+        <PantryPage
+          favorites={favorites}
+          toggleFavorite={toggleFavorite}
+          openDetail={(id) => navigate({ type: 'detail', id })}
         />
       )}
     </>
