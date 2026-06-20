@@ -121,12 +121,77 @@ export function PantryPage({ favorites, toggleFavorite, openDetail }: Props) {
       })
       .filter(r => r.matched.length > 0)
       .sort((a, b) => {
+        if (a.missing.length !== b.missing.length) return a.missing.length - b.missing.length;
         if (b.matchRate !== a.matchRate) return b.matchRate - a.matchRate;
         return b.matched.length - a.matched.length;
       });
   }, [selected]);
 
+  const { readyCocktails, partialCocktails } = useMemo(() => {
+    const ready: MatchResult[] = [];
+    const partial: MatchResult[] = [];
+    results.forEach(r => {
+      if (r.missing.length === 0) {
+        ready.push(r);
+      } else {
+        partial.push(r);
+      }
+    });
+    return { readyCocktails: ready, partialCocktails: partial };
+  }, [results]);
+
   const displayedIngredients = showAll ? allIngredients : allIngredients.slice(0, 24);
+
+  const renderCard = (r: MatchResult) => (
+    <div
+      key={r.cocktail.id}
+      className="cocktail-card pantry-card"
+      onClick={() => openDetail(r.cocktail.id)}
+    >
+      <div className="card-color-strip" style={{ background: r.cocktail.color }} />
+      <div className="card-body">
+        <div className="card-header">
+          <div>
+            <div className="card-name">{r.cocktail.name}</div>
+            <div className="card-name-en">{r.cocktail.nameEn}</div>
+          </div>
+          <button
+            className="fav-btn"
+            onClick={e => {
+              e.stopPropagation();
+              toggleFavorite(r.cocktail.id);
+            }}
+            title={favorites.includes(r.cocktail.id) ? '取消收藏' : '收藏'}
+          >
+            {favorites.includes(r.cocktail.id) ? '❤️' : '🤍'}
+          </button>
+        </div>
+        <div className="card-meta">
+          <span className="tag tag-spirit">{r.cocktail.baseSpirit}</span>
+          <span className="tag tag-alc">酒精 {r.cocktail.abv}%</span>
+          <span
+            className={`match-rate-tag ${
+              r.matchRate >= 0.8 ? 'rate-high' : r.matchRate >= 0.5 ? 'rate-mid' : 'rate-low'
+            }`}
+          >
+            {r.missing.length === 0 ? '✅ 可直接调制' : `匹配 ${Math.round(r.matchRate * 100)}%`}
+          </span>
+        </div>
+        <div className="match-detail">
+          <div className="match-line">
+            <span className="match-label matched-label">✓ 已有：</span>
+            <span className="match-text">{r.matched.join('、')}</span>
+          </div>
+          {r.missing.length > 0 && (
+            <div className="match-line">
+              <span className="match-label missing-label">✗ 缺少：</span>
+              <span className="match-text">{r.missing.join('、')}</span>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <main className="main-content pantry-page">
@@ -185,62 +250,23 @@ export function PantryPage({ favorites, toggleFavorite, openDetail }: Props) {
         </div>
       ) : (
         <>
-          <div className="results-info">
-            根据你的材料，可以调制 <span className="results-count">{results.length}</span> 款鸡尾酒
-            （按匹配度排序）
-          </div>
-          <div className="card-grid">
-            {results.map(({ cocktail, matched, missing, matchRate }) => (
-              <div
-                key={cocktail.id}
-                className="cocktail-card pantry-card"
-                onClick={() => openDetail(cocktail.id)}
-              >
-                <div className="card-color-strip" style={{ background: cocktail.color }} />
-                <div className="card-body">
-                  <div className="card-header">
-                    <div>
-                      <div className="card-name">{cocktail.name}</div>
-                      <div className="card-name-en">{cocktail.nameEn}</div>
-                    </div>
-                    <button
-                      className="fav-btn"
-                      onClick={e => {
-                        e.stopPropagation();
-                        toggleFavorite(cocktail.id);
-                      }}
-                      title={favorites.includes(cocktail.id) ? '取消收藏' : '收藏'}
-                    >
-                      {favorites.includes(cocktail.id) ? '❤️' : '🤍'}
-                    </button>
-                  </div>
-                  <div className="card-meta">
-                    <span className="tag tag-spirit">{cocktail.baseSpirit}</span>
-                    <span className="tag tag-alc">酒精 {cocktail.abv}%</span>
-                    <span
-                      className={`match-rate-tag ${
-                        matchRate >= 0.8 ? 'rate-high' : matchRate >= 0.5 ? 'rate-mid' : 'rate-low'
-                      }`}
-                    >
-                      匹配 {Math.round(matchRate * 100)}%
-                    </span>
-                  </div>
-                  <div className="match-detail">
-                    <div className="match-line">
-                      <span className="match-label matched-label">✓ 已有：</span>
-                      <span className="match-text">{matched.join('、')}</span>
-                    </div>
-                    {missing.length > 0 && (
-                      <div className="match-line">
-                        <span className="match-label missing-label">✗ 缺少：</span>
-                        <span className="match-text">{missing.join('、')}</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
+          {readyCocktails.length > 0 && (
+            <>
+              <div className="results-info results-section-header">
+                ✅ 材料齐全，可直接调制 <span className="results-count">{readyCocktails.length}</span> 款
               </div>
-            ))}
-          </div>
+              <div className="card-grid">{readyCocktails.map(renderCard)}</div>
+            </>
+          )}
+
+          {partialCocktails.length > 0 && (
+            <>
+              <div className="results-info results-section-header" style={{ marginTop: readyCocktails.length > 0 ? 32 : 0 }}>
+                ⏳ 还差部分材料（{partialCocktails.length} 款）
+              </div>
+              <div className="card-grid">{partialCocktails.map(renderCard)}</div>
+            </>
+          )}
         </>
       )}
     </main>
